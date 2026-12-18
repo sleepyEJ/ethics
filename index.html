@@ -174,6 +174,67 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 </div>
 </section>
 
+<style>
+.rt-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.rt-head h2{margin:0}
+.rt-head a{font-size:16px;color:var(--mute)}
+.rt{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,196px);gap:12px}
+.rt button{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;overflow:hidden}
+.rt button b{font-size:19px;line-height:1.3;margin-bottom:6px}
+.rt button span{font-size:16px;line-height:1.45}
+.rt button small{margin-top:auto;font-size:13px;color:var(--mute)}
+.rt button[aria-pressed=true].w{background:light-dark(#fff0ec,#3a1f18);border-color:var(--coral)}
+.rt button[aria-pressed=true].p{background:light-dark(#e3f5ea,#14301f);border-color:#2f9e5b}
+.rt .tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:900;border-radius:999px;padding:2px 10px;margin-bottom:6px;color:#fff}
+.rt .w .tag{background:var(--coral)}.rt .p .tag{background:#2f9e5b}
+.rtintro .steps2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 22px}
+.rtintro .steps2 div{background:var(--soft);border-radius:18px;padding:20px 22px;font-size:20px}
+.rtintro .steps2 b{display:block;font-family:"Do Hyeon";font-weight:400;font-size:40px;color:var(--pink);line-height:1;margin-bottom:8px}
+.cmp{width:100%;border-collapse:collapse;font-size:17px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.4}
+.cmp th{font-size:16px;color:var(--mute);font-weight:700}
+.cmp td:first-child{font-weight:900;white-space:nowrap}
+.cmp td:last-child{background:light-dark(#fff0f5,#331a24)}
+</style>
+<section class="slide rtintro" data-t="A 진짜 약관" data-g="a">
+<div class="kick tagA">활동 A 심화 · 진짜 약관 탐정</div>
+<h2>우리가 쓰는 앱의 약관은 어떨까요?</h2>
+<div class="steps2">
+<div><b>1</b>인스타그램, 틱톡, 로블록스 약관에서 뽑은 조항 카드를 읽어요.</div>
+<div><b>2</b>카드를 누르기 전에 "괜찮은 조항일까, 따져 볼 조항일까?" 먼저 판단해요.</div>
+<div><b>3</b>카드를 눌러 확인하고, 포토냥 AI 약관의 어느 조와 닮았는지 찾아요.</div>
+</div>
+<div class="qs"><div>카드의 글은 실제 약관을 쉽게 풀어 쓴 거예요. 원문은 각 슬라이드의 링크에서 볼 수 있어요.</div><div>'따져 볼 조항'은 법을 어겼다는 뜻이 아니라, 이용자에게 불리할 수 있으니 꼼꼼히 읽어야 한다는 뜻이에요.</div></div>
+</section>
+
+<section class="slide" data-t="A 인스타그램" data-g="a">
+<div class="rt-head"><h2>인스타그램 이용 약관</h2><a href="https://help.instagram.com/581066165581870/" target="_blank" rel="noopener">시행일 2025년 1월 1일 · 원문 보기</a></div>
+<div class="rt" data-rt="ig"></div>
+</section>
+
+<section class="slide" data-t="A 틱톡" data-g="a">
+<div class="rt-head"><h2>틱톡 서비스 약관</h2><a href="https://www.tiktok.com/legal/page/row/terms-of-service/ko" target="_blank" rel="noopener">2026년 12월 확인 · 원문 보기</a></div>
+<div class="rt" data-rt="tt"></div>
+</section>
+
+<section class="slide" data-t="A 로블록스" data-g="a">
+<div class="rt-head"><h2>로블록스 이용 약관</h2><a href="https://en.help.roblox.com/hc/ko/articles/115004647846" target="_blank" rel="noopener">시행일 2026년 11월 1일 · 원문 보기</a></div>
+<div class="rt" data-rt="rb"></div>
+</section>
+
+<section class="slide" data-t="A 약관 비교" data-g="a">
+<div class="kick tagA">활동 A 심화 · 한눈에 비교</div>
+<h2>네 약관을 나란히 놓고 보면</h2>
+<table class="cmp"><thead><tr><th></th><th>인스타그램</th><th>틱톡</th><th>로블록스</th><th>포토냥 AI (가상)</th></tr></thead><tbody>
+<tr><td>가입 나이</td><td>만 14세 이상</td><td>만 13세 이상</td><td>미성년자는 보호자가 동의</td><td>보호자 동의 없이 누구나</td></tr>
+<tr><td>내 콘텐츠</td><td>무상·전 세계 이용, 삭제하면 줄어듦</td><td>무상·취소 불가, 삭제하면 끝(예외 있음)</td><td>무상·영구·취소 불가</td><td>무상·기간 제한 없이 판매까지</td></tr>
+<tr><td>AI 학습</td><td>이 약관 본문에는 학습 목적을 따로 적지 않음</td><td>AI·머신러닝 학습 명시</td><td>머신러닝 학습 명시</td><td>안내 없이 학습, 협력 회사 제공</td></tr>
+<tr><td>배상 한도</td><td>법이 허용하는 만큼 제한</td><td>100달러 또는 12개월 낸 돈</td><td>1,000달러</td><td>최근 1개월 요금</td></tr>
+<tr><td>약관 변경</td><td>최소 30일 전에 알림</td><td>중요 변경은 알림, 불리하면 30일 뒤</td><td>사소한 변경은 바로 적용</td><td>알리지 않음</td></tr>
+</tbody></table>
+<div class="qs" style="margin-top:16px"><div>내가 쓰는 앱이라면 어느 칸이 가장 신경 쓰이나요?</div><div>포토냥 AI 칸에서 실제 약관보다 더 심한 곳은 어디인가요?</div></div>
+</section>
+
 <section class="slide" data-t="B 개요" data-g="b">
 <div class="kick tagB">활동 B · 학습목표</div>
 <h2>내가 판사라면?</h2>
@@ -231,8 +292,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 </style>
 <section class="slide" data-t="출처">
 <div class="kick">사례 출처</div>
-<h2>판결 게임 사건 자료</h2>
+<h2>약관과 사건 자료</h2>
 <ul class="src">
+<li><b>약관</b><span><a href="https://help.instagram.com/581066165581870/" target="_blank" rel="noopener">인스타그램 이용 약관</a> · <a href="https://www.tiktok.com/legal/page/row/terms-of-service/ko" target="_blank" rel="noopener">틱톡 서비스 약관</a> · <a href="https://en.help.roblox.com/hc/ko/articles/115004647846" target="_blank" rel="noopener">로블록스 이용 약관</a></span></li>
 <li><b>사건 1</b><span>Moffatt v. Air Canada, 2024 BCCRT 149 — <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA Business Law Today</a></span></li>
 <li><b>사건 2</b><span>Mata v. Avianca, 678 F.Supp.3d 443 (S.D.N.Y. 2023) — <a href="https://www.americanbar.org/content/aba-cms-dotorg/en/groups/litigation/resources/litigation-news/2023/use-chatgpt-research-bogus-cases-sanctions" target="_blank" rel="noopener">ABA Litigation News</a></span></li>
 <li><b>사건 3</b><span>Thaler v. Perlmutter, No. 23-5233 (D.C. Cir. 2025) — <a href="https://www.goodwinlaw.com/en/insights/publications/2025/03/alerts-technology-dc-circuit-holds-that-ai-cannot-be-an-author" target="_blank" rel="noopener">Goodwin</a></span></li>
@@ -295,6 +357,34 @@ const c=CASES[cs];$('cdet').innerHTML=`<span class="kw">${esc(c[4])}</span><h3 s
 }
 $('clist').onclick=e=>{const b=e.target.closest('button');if(b){cs=+b.dataset.i;drawCases()}};
 drawB();drawTox();drawCases();
+const RT={
+ig:[
+['p','만 14세 이상만 가입','가입하려면 만 14세 이상이어야 한다고 정해 두었어요.','우리나라 개인정보 보호법의 14세 기준과 같아요. 포토냥 제13조와 비교해 보세요.'],
+['w','내 사진·영상을 쓰는 권리','올린 사진과 영상을 회사가 무료로, 전 세계에서 수정·배포하고 다른 곳에 다시 허락할 수 있어요.','콘텐츠는 내 소유지만 쓰는 권리를 넓게 줘요. 지우거나 계정을 삭제하면 줄어들어요. 포토냥 제2조와 닮았지만 \'영원히\'는 아니에요.'],
+['w','내 이름과 좋아요가 광고 옆에','내 사용자 이름, 프로필 사진, \'좋아요\'를 광고와 함께 무상으로 보여 줄 수 있어요.','내가 광고에 나온 것처럼 보일 수 있어요. 광고 설정으로 일부를 조정할 수 있어요.'],
+['w','지워도 바로 사라지지 않아요','삭제를 요청하면 최대 90일, 백업에서는 90일이 더 걸릴 수 있어요.','다른 사람이 이미 쓰고 있는 콘텐츠는 더 오래 남을 수 있어요. 포토냥 제11조와 비교해 보세요.'],
+['w','삭제돼도 책임지지 않아요','회사가 내 콘텐츠나 계정을 삭제해 생긴 데이터 손실 등에 책임지지 않는다고 해요.','다만 법이 이런 제한을 허용하지 않으면 법에 따라 책임진다고 덧붙였어요.'],
+['p','바꾸기 30일 전에 알려요','약관을 바꿀 때 법이 따로 정하지 않으면 최소 30일 전에 알려 줘요.','포토냥 제9조는 \'알리지 않아도\'였어요. 미리 알려 주는 쪽이 이용자에게 공정해요.']],
+tt:[
+['p','중요한 부분마다 요약','주요 조항 뒤에 쉬운 \'요약\'을 붙이고, 유료 기능은 돈이 나가기 전에 비용을 알려 준다고 해요.','긴 약관을 읽기 쉽게 하려는 장치예요. 포토냥 제8조의 \'별도 안내 없이\'와 비교해 보세요.'],
+['w','취소할 수 없는 권리, AI 학습까지','올린 콘텐츠를 무료로, 취소할 수 없게, 전 세계에서 쓸 수 있고 AI 학습도 목적에 들어가요.','콘텐츠나 계정을 지우면 끝나지만 예외가 있어요. 포토냥 제3조와 같은 쟁점이에요.'],
+['w','지워도 남는 내 영상','친구가 내 영상으로 듀엣·이어찍기·AI 콘텐츠를 만들었다면, 내가 지워도 그 영상은 남을 수 있어요.','한 번 올린 콘텐츠는 되돌리기 어려워요. 약관도 올리기 전에 설정을 확인하라고 권해요.'],
+['w','AI 결과물은 내 책임','AI 기능이 만든 결과물은 \'있는 그대로\' 제공되고, 그 결과의 책임은 이용자에게 있다고 해요.','AI 결과가 틀릴 수 있다고 약관이 직접 말해요. 사실 확인은 내 몫이에요. 포토냥 제12조와 비교해 보세요.'],
+['w','배상은 최대 100달러','회사가 물어 줄 돈은 100달러 또는 최근 12개월 동안 낸 돈 가운데 큰 금액까지예요.','고의나 중대한 잘못으로 생긴 손해에는 이 한도를 적용하지 않는다고 덧붙였어요.'],
+['w','다툼은 싱가포르에서, 영어로','분쟁은 싱가포르 법에 따라 싱가포르에서 중재로 해결하고, 절차는 영어로 진행돼요.','우리나라 어린이가 직접 다투기에는 매우 어려운 방식이에요.']],
+rb:[
+['p','보호자가 함께 동의','미성년자는 부모나 보호자가 약관을 읽고 동의해야 서비스를 쓸 수 있어요.','보호 장치예요. 대신 보호자가 아이의 구매까지 책임지는 것으로 봐요. 포토냥 제13조와 비교해 보세요.'],
+['w','영구적이고 취소할 수 없는 권리','내가 만든 콘텐츠를 회사가 무료로, 영구적으로, 취소할 수 없게 쓸 수 있고 머신러닝 학습도 포함돼요.','세 약관 가운데 기간이 가장 길어요. 포토냥 제2조의 \'기간 제한 없이\'와 같아요.'],
+['w','로벅스는 내 재산이 아니에요','로벅스 결제는 법이 요구하는 경우가 아니면 환불되지 않고, 가상 아이템의 재산권도 생기지 않아요.','진짜 돈을 내지만 \'내 것\'이 아니라 \'쓸 권리\'를 사는 거예요.'],
+['w','정지되면 아이템도 사라져요','약관 위반으로 계정이 정지·해지되면 로벅스와 아이템에 접근할 수 없고, 보통 환불도 없어요.','이의 신청 절차는 있어요. 규칙을 지키는 것이 내 아이템을 지키는 길이에요.'],
+['w','배상은 최대 1,000달러','회사의 전체 책임 한도를 1,000달러로 정해 두었어요(일부 예외 있음).','틱톡(100달러)과 비교해 보세요. 한도를 정해 둔 것 자체가 이용자에게 불리할 수 있어요.'],
+['w','작은 변경은 바로 적용','중대한 변경은 미리 알리지만, 실질적이지 않은 변경은 바로 적용되고 계속 쓰면 동의한 것으로 봐요.','무엇이 \'작은 변경\'인지는 회사가 판단해요. 포토냥 제9조와 비교해 보세요.']]
+};
+const rtOpen={};
+function drawRT(){document.querySelectorAll('[data-rt]').forEach(g=>{const k=g.dataset.rt;g.innerHTML=RT[k].map((c,j)=>{const o=rtOpen[k+j];return `<button data-i="${j}" class="${c[0]}" aria-pressed="${!!o}">${o?`<span class="tag">${c[0]==='p'?'이용자 보호':'따져 볼 조항'}</span><b>${esc(c[1])}</b><span>${esc(c[3])}</span>`:`<b>${esc(c[1])}</b><span>${esc(c[2])}</span><small>눌러서 확인</small>`}</button>`}).join('');
+g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=k+b.dataset.i;rtOpen[id]=!rtOpen[id];drawRT()}})}
+drawRT();
+
 
 const S=[...document.querySelectorAll('.slide')];let cur=0;
 $('dots').innerHTML=S.map((s,j)=>`<button data-i="${j}" class="${s.dataset.g||''}" aria-label="${j+1}. ${esc(s.dataset.t)}" title="${esc(s.dataset.t)}"></button>`).join('');
