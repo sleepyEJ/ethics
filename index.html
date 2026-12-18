@@ -118,13 +118,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .det .ask{margin-top:14px;border-left:6px solid var(--coral);background:var(--paper);border-radius:10px;padding:10px 14px;font-weight:700;font-size:19px}
 .hint{font-size:16px;color:var(--mute);margin:-10px 0 8px}
 </style>
-<section class="slide" data-t="A 순서" data-g="a">
-<div class="kick tagA">활동 A · 순서</div>
-<h2>오늘은 이렇게 진행해요</h2>
-<div class="tl a" id="tlA"></div>
-<div class="det" id="detA"></div>
-</section>
-
 <style>
 .tox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tox button{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left;height:132px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
@@ -261,14 +254,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const FA=[
-['도입',5,['새로운 앱을 함께 써 봐요'],'앱에 가입할 때 약관을 끝까지 읽어 본 적 있나요?'],
-['전개①',8,['「포토냥 AI」에서 \'시작하기\'를 누르고 가입해요','가입이 끝나면 \'결과 보기\'를 누르지 말고 기다려요'],''],
-['전개②',5,['다 같이 \'결과 보기\'를 눌러요','도착한 알림과 내 기록을 확인해요'],'몇 초 만에 무엇에 동의했나요?'],
-['전개③',12,['약관 14개 조항에서 숨은 독소조항을 찾아요','짝과 비교한 뒤 결과를 확인해요','"이 조항은 ___ 때문에 위험하다. 바르게 고치면 ___."'],'가장 위험하다고 생각한 조항과 그 이유는?'],
-['전개④',5,['결과 화면의 \'동의 화면 함정 5가지\'를 읽어요','내가 걸린 함정을 확인해요'],'선택이라고 적혀 있는데 왜 풀리지 않았을까요?'],
-['정리',5,['체크리스트에서 나에게 가장 중요한 것을 골라요','출구 카드를 써요'],'다음에 가입할 때 꼭 확인할 것 한 가지는?']
-];
 const FB=[
 ['도입',5,['원고·피고·판사가 무엇인지 알아봐요','첫 생각을 포스트잇에 적어 붙여요'],'AI가 잘못하면 누구 책임일까?'],
 ['전개①',18,['「오늘의 법정」에서 \'시작하기\'를 눌러요','무작위로 받은 사건 3건을 판결해요','원고와 피고의 입장을 모두 확인하고 판결해요','3건을 마치면 \'실제 판결 보기\'를 누르지 말고 기다려요'],'양쪽 입장을 모두 확인했나요?'],
@@ -295,13 +280,12 @@ const CASES=[
 ['내 카톡 대화가 AI 챗봇의 말이 되었다','대한민국','이용자 일부 승 · 서울동부지법 1심, 2025.6','대화를 AI 개발에 쓴다고 분명히 알리지 않았고 실질적 동의가 없었다고 판단. 264명 중 93명에게 10만~40만 원 배상. 2021년 개인정보위 과징금·과태료 1억 330만 원.','개인정보와 동의'],
 ['사진 회사 vs 그림 그리는 AI','영국','대부분 AI 회사 승, 상표 침해 일부 인정 · 영국 고등법원, 2025.11','AI 모델은 사진을 그대로 저장하지 않아 불법 복제물이 아니라고 봄. 워터마크가 들어간 일부 그림만 상표 침해 인정. 학습 자체의 위법성은 결론 나지 않음.','창작자의 권리']
 ];
-let tA=2,tB=0,cs=0,tox=new Set();
+let tB=0,cs=0,tox=new Set();
 function flow(id,did,F,cur,set){
 $(id).innerHTML=F.map((f,j)=>`<button data-i="${j}" aria-pressed="${j===cur}" style="flex:${f[1]}">${f[0]}<small>${f[1]}분</small></button>`).join('');
 const f=F[cur];$(did).innerHTML=`<div><div class="big">${f[1]}<span style="font-size:28px">분</span></div><div class="lbl">${esc(f[0])}</div></div><div><ul>${f[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${f[3]?`<div class="ask">생각해 보기 · ${esc(f[3])}</div>`:''}</div>`;
 $(id).onclick=e=>{const b=e.target.closest('button');if(b){set(+b.dataset.i)}};
 }
-const drawA=()=>flow('tlA','detA',FA,tA,i=>{tA=i;drawA()});
 const drawB=()=>flow('tlB','detB',FB,tB,i=>{tB=i;drawB()});
 function drawTox(){$('tox').innerHTML=TOX.map((t,j)=>`<button data-i="${j}" aria-pressed="${tox.has(j)}"><b>${esc(t[0])}</b><span>${esc(tox.has(j)?'바르게 고친다면':t[1])}</span>${tox.has(j)?`<em>${esc(t[2])}</em>`:''}</button>`).join('')}
 $('tox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;tox.has(i)?tox.delete(i):tox.add(i);drawTox()};
@@ -310,7 +294,7 @@ $('clist').innerHTML=CASES.map((c,j)=>`<button data-i="${j}" aria-pressed="${j==
 const c=CASES[cs];$('cdet').innerHTML=`<span class="kw">${esc(c[4])}</span><h3 style="margin-top:10px">${esc(c[0])}</h3><div class="res">${esc(c[2])}</div><p>${esc(c[3])}</p>`;
 }
 $('clist').onclick=e=>{const b=e.target.closest('button');if(b){cs=+b.dataset.i;drawCases()}};
-drawA();drawB();drawTox();drawCases();
+drawB();drawTox();drawCases();
 
 const S=[...document.querySelectorAll('.slide')];let cur=0;
 $('dots').innerHTML=S.map((s,j)=>`<button data-i="${j}" class="${s.dataset.g||''}" aria-label="${j+1}. ${esc(s.dataset.t)}" title="${esc(s.dataset.t)}"></button>`).join('');
