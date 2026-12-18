@@ -83,7 +83,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .tagA{color:var(--pink)!important}.tagB{color:var(--wood)!important}
 :root[data-theme=dark] .tagB,.tagB{color:light-dark(#3a2416,#e9b44c)!important}
 </style>
-<section class="slide" data-t="A 개요" data-g="a">
+<style>
+.reveal{background:var(--pink);color:#fff;text-align:center}
+.reveal .kick{color:#fff;opacity:.85}
+.reveal h2{font-size:84px;margin:110px 0 26px}
+.reveal p{font-size:40px;font-family:"Do Hyeon";margin:0}
+</style>
+<section class="slide reveal" data-t="A 결과 보기" data-g="a">
+<div class="kick">활동 A</div>
+<h2>가입을 마쳤나요?</h2>
+<p>다 같이 '결과 보기'를 눌러 볼까요?</p>
+</section>
+
+<section class="slide" data-t="A 학습목표" data-g="a">
 <div class="kick tagA">활동 A · 학습목표</div>
 <h2>"모두 동의" 버튼의 함정</h2>
 <div class="ov">
@@ -105,7 +117,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .det .ask{margin-top:14px;border-left:6px solid var(--coral);background:var(--paper);border-radius:10px;padding:10px 14px;font-weight:700;font-size:19px}
 .hint{font-size:16px;color:var(--mute);margin:-10px 0 8px}
 </style>
-<section class="slide" data-t="A 흐름" data-g="a">
+<section class="slide" data-t="A 순서" data-g="a">
 <div class="kick tagA">활동 A · 순서</div>
 <h2>오늘은 이렇게 진행해요</h2>
 <div class="tl a" id="tlA"></div>
@@ -282,7 +294,7 @@ const CASES=[
 ['내 카톡 대화가 AI 챗봇의 말이 되었다','대한민국','이용자 일부 승 · 서울동부지법 1심, 2025.6','대화를 AI 개발에 쓴다고 분명히 알리지 않았고 실질적 동의가 없었다고 판단. 264명 중 93명에게 10만~40만 원 배상. 2021년 개인정보위 과징금·과태료 1억 330만 원.','개인정보와 동의'],
 ['사진 회사 vs 그림 그리는 AI','영국','대부분 AI 회사 승, 상표 침해 일부 인정 · 영국 고등법원, 2025.11','AI 모델은 사진을 그대로 저장하지 않아 불법 복제물이 아니라고 봄. 워터마크가 들어간 일부 그림만 상표 침해 인정. 학습 자체의 위법성은 결론 나지 않음.','창작자의 권리']
 ];
-let tA=0,tB=0,cs=0,tox=new Set();
+let tA=2,tB=0,cs=0,tox=new Set();
 function flow(id,did,F,cur,set){
 $(id).innerHTML=F.map((f,j)=>`<button data-i="${j}" aria-pressed="${j===cur}" style="flex:${f[1]}">${f[0]}<small>${f[1]}분</small></button>`).join('');
 const f=F[cur];$(did).innerHTML=`<div><div class="big">${f[1]}<span style="font-size:28px">분</span></div><div class="lbl">${esc(f[0])}</div></div><div><ul>${f[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${f[3]?`<div class="ask">생각해 보기 · ${esc(f[3])}</div>`:''}</div>`;
