@@ -194,11 +194,14 @@ if(s.step===2&&!enterT)enterT=Date.now();
 save();
 }
 
+function dings(n){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();c.resume&&c.resume();
+for(let j=0;j<n;j++){const t=c.currentTime+.3+j*.6;[[1046.5,0],[1568,.1]].forEach(([f,o])=>{const g=c.createGain(),os=c.createOscillator();os.type='sine';os.frequency.value=f;g.gain.setValueAtTime(0.0001,t+o);g.gain.exponentialRampToValueAtTime(.3,t+o+.012);g.gain.exponentialRampToValueAtTime(.0001,t+o+.45);os.connect(g);g.connect(c.destination);os.start(t+o);os.stop(t+o+.5)})}
+setTimeout(()=>{try{c.close()}catch(e){}},(n*.6+1.5)*1000)}catch(e){}}
 function leave(){if(enterT){S.consentMs+=Date.now()-enterT;enterT=0}if(termsT){S.termsMs+=Date.now()-termsT;termsT=0}}
 document.addEventListener('click',e=>{
 const b=e.target.closest('[data-act]');if(!b)return;
 const a=b.dataset.act,v=+b.dataset.v,s=S;
-if(a==='to'){if(s.step===2&&v>2)leave();s.step=v;if(v>=5)scrollTo(0,0);render()}
+if(a==='to'){if(s.step===2&&v>2)leave();if(v===4&&s.step===3)dings(NOTI.length);s.step=v;if(v>=5)scrollTo(0,0);render()}
 else if(a==='agreeAll'){s.allBtn=true;s.ck={terms:true,priv:true,mkt:true};leave();s.step=3;render()}
 else if(a==='next2'){if(!(s.ck.terms&&s.ck.priv&&s.ck.mkt)){s.err='필수 항목에 모두 동의해야 가입할 수 있어요.';render()}else{s.err='';leave();s.step=3;render()}}
 else if(a==='modal'){s.modal=true;termsT=Date.now();render()}
