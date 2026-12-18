@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 윤리 교실 (교사용)</title>
+<meta name="claude:search" content="초등 5~6학년 AI 윤리 수업의 교사용 수업안을 16:9 슬라이드로 넘겨 보는 인터랙티브 페이지입니다. 약관 독소조항 회원가입 체험과 AI 소송 판결 게임, 두 개의 40분 독립 활동에 대해 목표, 단계별 흐름 타임라인, 독소조항과 다크 패턴, 사건별 실제 판결, 운영 유의점과 출처를 눌러 보며 확인합니다. 청록과 주황 색상의 발표 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe7e8,#081012);--paper:light-dark(#ffffff,#10191b);--ink:light-dark(#16232a,#e8eff0);--mute:light-dark(#5b6b72,#9fb1b6);--line:light-dark(#dbe4e6,#2a3a3e);--teal:light-dark(#0b6b6b,#3fbab3);--deep:light-dark(#0b4f50,#0d3b3c);--soft:light-dark(#e8f4f3,#152a2c);--coral:light-dark(#d9482a,#ff7b5e);--pink:#ff3d7f;--wood:#3a2416;--gold:#e9b44c;--sun:#ffcf33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fit{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;transform-origin:center;flex:none}
+.slide{position:absolute;inset:0;padding:56px 72px 88px;display:none;font-size:22px;line-height:1.5}
+.slide.on{display:block;animation:sl .35s ease-out}
+@keyframes sl{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.kick{font-size:18px;font-weight:700;color:var(--teal);margin-bottom:8px}
+.slide h2{font-size:52px;margin-bottom:22px}
+.nav{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 24px;border-top:1px solid var(--line);background:var(--paper);z-index:5}
+.nav button{min-height:44px;min-width:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-size:18px;font-weight:700;padding:0 14px}
+.dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots button{min-width:0;min-height:0;width:34px;height:8px;padding:0;border:0;border-radius:4px;background:var(--line)}
+.dots button[aria-current=true]{background:var(--teal)}
+.dots button.a{background:light-dark(#ffc2d4,#5a2333)}.dots button.b{background:light-dark(#efd7b5,#4a3420)}
+.dots button.a[aria-current=true]{background:var(--pink)}.dots button.b[aria-current=true]{background:var(--wood)}
+.count{font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums;width:70px;text-align:right}
+</style>
+<div id="fit"><div id="stage">
+
+<style>
+.cover{background:var(--deep);color:#fff}
+.cover .kick{color:var(--sun)}
+.cover h1{font-size:96px;margin:120px 0 20px}
+.cover p{font-size:28px;margin:0 0 6px;opacity:.9}
+.cover .pills{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.cover .pills span{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 18px;font-size:20px;font-weight:700}
+.cover svg{position:absolute;right:70px;top:110px}
+</style>
+<section class="slide cover" data-t="표지">
+<div class="kick">교사용 수업안</div>
+<h1>AI 윤리 교실</h1>
+<p>동의 버튼 뒤의 약속, 법정에 선 AI</p>
+<div class="pills"><span>초등 5~6학년</span><span>창의적 체험활동</span><span>1인 1태블릿</span><span>40분 독립 활동 2개</span></div>
+<svg width="360" height="360" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="170" fill="rgba(255,255,255,.07)"/><rect x="70" y="80" width="130" height="220" rx="22" fill="#ff8fb1"/><rect x="84" y="104" width="102" height="150" rx="8" fill="#fff"/><path d="M98 130h74M98 148h74M98 166h54M98 184h74M98 202h40" stroke="#c8b6bd" stroke-width="6" stroke-linecap="round"/><rect x="98" y="220" width="74" height="22" rx="6" fill="#ff3d7f"/><g transform="rotate(-25 260 170)"><rect x="216" y="140" width="96" height="40" rx="10" fill="#e9b44c"/><rect x="254" y="178" width="18" height="92" rx="7" fill="#c8894a"/></g><rect x="214" y="270" width="110" height="16" rx="8" fill="#e9b44c"/></svg>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.act{border-radius:24px;padding:28px 30px;color:#fff;min-height:430px;display:flex;flex-direction:column}
+.act.a{background:var(--pink)}.act.b{background:var(--wood)}
+.act h3{font-size:42px;margin:6px 0 12px}
+.act p{margin:0 0 16px;font-size:20px}
+.act ul{margin:0 0 18px;padding-left:1.1em;font-size:19px}
+.act .go{margin-top:auto;align-self:flex-start;background:#fff;color:#16232a;border-radius:14px;padding:12px 20px;font-weight:900;text-decoration:none;font-size:19px}
+.act small{font-weight:700;opacity:.85;font-size:17px}
+</style>
+<section class="slide" data-t="한눈에">
+<div class="kick">수업 구성</div>
+<h2>서로 이어지지 않는 두 개의 40분 활동</h2>
+<div class="two">
+<div class="act a"><small>활동 A · 학생 화면 「포토냥 AI」</small><h3>"모두 동의" 버튼의 함정</h3><p>가상 사진 앱에 평소처럼 가입한 뒤, 방금 동의한 약관의 결과를 마주합니다.</p><ul><li>가입 체험 → 결과 확인</li><li>약관 탐정: 독소조항 9개 찾기</li><li>다크 패턴 5가지, 가입 전 체크리스트</li></ul><a class="go" href="photonyang.html" target="_blank" rel="noopener">학생 화면 열기</a></div>
+<div class="act b"><small>활동 B · 학생 화면 「오늘의 법정」</small><h3>내가 판사라면?</h3><p>AI 때문에 생긴 실제 소송 가운데 무작위로 받은 3건을 판결하고 실제 결과와 비교합니다.</p><ul><li>사건 내용 → 원고·피고 입장 팝업</li><li>판결과 이유 쓰기 → 선고</li><li>3건 뒤 '실제 판결 보기'</li></ul><a class="go" href="court.html" target="_blank" rel="noopener">학생 화면 열기</a></div>
+</div>
+</section>
+
+<style>
+.ov{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.box{background:var(--soft);border-radius:20px;padding:22px 26px}
+.box h3{font-size:28px;color:var(--teal);margin-bottom:10px}
+.box ol,.box ul{margin:0;padding-left:1.2em}
+.box li{margin-bottom:8px;font-size:20px}
+.box p{margin:0;font-size:20px}
+.tagA{color:var(--pink)!important}.tagB{color:var(--wood)!important}
+:root[data-theme=dark] .tagB,.tagB{color:light-dark(#3a2416,#e9b44c)!important}
+</style>
+<section class="slide" data-t="A 개요" data-g="a">
+<div class="kick tagA">활동 A · 개요</div>
+<h2>"모두 동의" 버튼의 함정</h2>
+<div class="ov">
+<div class="box"><h3>학습목표</h3><p>서비스 약관의 불공정 조항과 개인정보 위험을 찾고, 가입 전에 확인할 점을 스스로 정할 수 있다.</p>
+<h3 style="margin-top:20px">성공기준</h3><ol><li>독소조항이 왜 문제인지 한 문장으로 설명한다.</li><li>동의 화면의 함정을 2가지 이상 말한다.</li><li>가입 전 체크리스트를 3개 이상 만든다.</li></ol></div>
+<div class="box"><h3>학생 화면의 특징</h3><ul><li>활동 제목·안내 없이 앱 시작 화면만 보임</li><li>"이벤트 종료" 타이머가 계속 돌아감</li><li>[선택] 맞춤형 광고는 체크가 풀리지 않음</li><li>가입 완료 후 '결과 보기'로 기록 공개</li><li>입력 내용은 태블릿 밖으로 전송되지 않음</li></ul></div>
+</div>
+</section>
+
+<style>
+.tl{display:flex;height:76px;border-radius:16px;overflow:hidden;margin:4px 0 22px;gap:4px}
+.tl button{border:0;color:#fff;font-weight:900;font-size:18px;padding:0 10px;text-align:left;line-height:1.2;opacity:.55;transition:opacity .2s}
+.tl button[aria-pressed=true]{opacity:1}
+.tl button small{display:block;font-weight:700;font-size:15px;opacity:.9}
+.tl.a button{background:var(--pink)}.tl.b button{background:var(--wood)}
+.det{display:grid;grid-template-columns:200px 1fr;gap:28px;background:var(--soft);border-radius:20px;padding:24px 28px;min-height:330px}
+.det .big{font-family:"Do Hyeon";font-size:72px;line-height:1;color:var(--teal)}
+.det .lbl{font-size:24px;font-weight:900;margin-top:6px}
+.det ul{margin:0;padding-left:1.1em}.det li{margin-bottom:8px;font-size:20px}
+.det .ask{margin-top:14px;border-left:6px solid var(--coral);background:var(--paper);border-radius:10px;padding:10px 14px;font-weight:700;font-size:19px}
+.hint{font-size:16px;color:var(--mute);margin:-10px 0 8px}
+</style>
+<section class="slide" data-t="A 흐름" data-g="a">
+<div class="kick tagA">활동 A · 40분 흐름</div>
+<h2>단계를 누르면 운영 방법이 나옵니다</h2>
+<div class="tl a" id="tlA"></div>
+<div class="det" id="detA"></div>
+</section>
+
+<style>
+.tox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tox button{border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 16px;text-align:left;height:132px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+.tox button b{font-size:15px;color:var(--coral)}
+.tox button span{font-size:18px;font-weight:700;line-height:1.35;margin-top:2px}
+.tox button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tox button[aria-pressed=true] b{color:var(--sun)}
+.tox button em{font-style:normal;font-size:16px;line-height:1.4;margin-top:4px}
+</style>
+<section class="slide" data-t="A 독소조항" data-g="a">
+<div class="kick tagA">활동 A · 전개③ 약관 탐정 정답</div>
+<h2>숨은 독소조항 9개 <span style="font-size:24px;color:var(--mute);font-family:'Noto Sans KR'">카드를 누르면 '바르게 고친다면'</span></h2>
+<div class="tox" id="tox"></div>
+</section>
+
+<style>
+.dp{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.dp div{background:var(--soft);border-radius:18px;padding:18px 16px;height:270px}
+.dp i{font-style:normal;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--pink);color:#fff;font-family:"Do Hyeon";font-size:28px;margin-bottom:10px}
+.dp b{display:block;font-size:20px;line-height:1.3;margin-bottom:8px}
+.dp span{font-size:17px;line-height:1.45}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qs div{border-left:6px solid var(--coral);background:var(--paper);border:2px solid var(--line);border-left-width:6px;border-left-color:var(--coral);border-radius:12px;padding:12px 16px;font-weight:700;font-size:19px}
+</style>
+<section class="slide" data-t="A 다크 패턴" data-g="a">
+<div class="kick tagA">활동 A · 전개④ 동의 화면의 함정</div>
+<h2>학생 화면에 숨겨 둔 다크 패턴 5가지</h2>
+<div class="dp">
+<div><i>1</i><b>시간 압박 타이머</b><span>"이벤트 종료"가 계속 줄어들어 서두르게 만듦</span></div>
+<div><i>2</i><b>크고 화려한 "모두 동의"</b><span>버튼 하나로 모든 항목에 한꺼번에 동의</span></div>
+<div><i>3</i><b>작은 글씨, 좁은 상자</b><span>약관을 회색 작은 글씨로 좁은 상자에 넣음</span></div>
+<div><i>4</i><b>광고 수신이 "필수"</b><span>꼭 필요하지 않은 항목을 필수로 표시해 거절 불가</span></div>
+<div><i>5</i><b>풀리지 않는 선택 항목</b><span>"선택"인데 미리 체크되어 있고 눌러도 해제 안 됨</span></div>
+</div>
+<div class="qs"><div>"선택이라고 적혀 있는데 왜 풀리지 않았을까요?"</div><div>"회사는 왜 이런 화면을 만들까요? 누구에게 이익일까요?"</div></div>
+</section>
+
+<style>
+.wrap2{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.ck{margin:0;padding:0;list-style:none;counter-reset:c}
+.ck li{counter-increment:c;display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:11px 16px;margin-bottom:9px;font-size:20px}
+.ck li::before{content:counter(c);flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px}
+.exit{background:var(--sun);color:#16232a;border-radius:22px;padding:28px;height:100%}
+.exit h3{font-size:34px;margin-bottom:14px}
+.exit p{font-size:21px;margin:0 0 14px}
+.exit .line{border-bottom:3px dashed rgba(0,0,0,.35);height:46px}
+</style>
+<section class="slide" data-t="A 정리" data-g="a">
+<div class="kick tagA">활동 A · 정리 5분</div>
+<h2>가입 전 체크리스트와 출구 카드</h2>
+<div class="wrap2">
+<ol class="ck"><li>"모두 동의" 대신 항목을 하나씩 확인했나요?</li><li>정말 필요한 정보만 모으나요? (위치·연락처·얼굴)</li><li>내 사진과 대화를 AI 학습이나 다른 회사에 주나요?</li><li>무료가 끝나면 돈이 나가나요? 미리 알려 주나요?</li><li>탈퇴하면 내 정보가 지워지나요?</li><li>만 14세 미만이라면 보호자와 함께 확인했나요?</li></ol>
+<div class="exit"><h3>출구 카드</h3><p>다음에 앱에 가입할 때 내가 꼭 확인할 것 한 가지는?</p><div class="line"></div><div class="line"></div><p style="margin-top:18px;font-size:18px">학생 결과 화면 맨 아래 체크리스트에서 하나를 골라 적게 합니다.</p></div>
+</div>
+</section>
+
+<section class="slide" data-t="B 개요" data-g="b">
+<div class="kick tagB">활동 B · 개요</div>
+<h2>내가 판사라면?</h2>
+<div class="ov">
+<div class="box"><h3>학습목표</h3><p>AI로 생긴 실제 분쟁에서 양쪽 주장을 비교해 판결을 내리고, AI를 쓸 때 필요한 윤리 원칙을 말할 수 있다.</p>
+<h3 style="margin-top:20px">성공기준</h3><ol><li>판결과 근거를 함께 쓴다.</li><li>실제 판결과 내 판결의 차이를 설명한다.</li><li>"AI가 잘못하면 누가 책임지나?"에 내 생각을 말한다.</li></ol></div>
+<div class="box"><h3>학생 화면의 특징</h3><ul><li>시작하면 사건 6개 중 3건이 무작위·중복 없이 배정</li><li>사건마다 ABC0341 같은 무작위 번호</li><li>원고·피고 입장은 팝업으로 확인</li><li>판결 + 이유 10자 이상 → 선고 → 다음 사건</li><li>실제 판결은 3건 후 '실제 판결 보기'에서 공개</li></ul></div>
+</div>
+</section>
+
+<section class="slide" data-t="B 흐름" data-g="b">
+<div class="kick tagB">활동 B · 40분 흐름</div>
+<h2>단계를 누르면 운영 방법이 나옵니다</h2>
+<div class="tl b" id="tlB"></div>
+<div class="det" id="detB"></div>
+</section>
+
+<style>
+.cases{display:grid;grid-template-columns:420px 1fr;gap:24px}
+.clist{display:grid;gap:8px}
+.clist button{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:9px 14px;text-align:left;font-size:18px;font-weight:700;line-height:1.3;min-height:62px}
+.clist button small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.clist button[aria-pressed=true]{background:var(--wood);color:#fff4e6;border-color:var(--wood)}
+.clist button[aria-pressed=true] small{color:#f3c99a}
+.cdet{background:light-dark(#fbf6ee,#1d150e);border-radius:20px;padding:22px 26px;border-top:8px solid var(--gold)}
+.cdet h3{font-size:32px;margin-bottom:10px}
+.cdet .res{background:var(--gold);color:var(--wood);border-radius:12px;padding:10px 14px;font-weight:900;font-size:20px;margin-bottom:12px}
+.cdet p{margin:0 0 10px;font-size:18px;line-height:1.5}
+.kw{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700}
+</style>
+<section class="slide" data-t="B 사건" data-g="b">
+<div class="kick tagB">활동 B · 사건 정답표</div>
+<h2>사건별 실제 결과 <span style="font-size:24px;color:var(--mute);font-family:'Noto Sans KR'">학생 화면에서는 선고 전까지 보이지 않음</span></h2>
+<div class="cases"><div class="clist" id="clist"></div><div class="cdet" id="cdet"></div></div>
+</section>
+
+<style>
+.kws{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 24px}
+.kws span{background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:900;font-size:21px}
+.principle{background:var(--deep);color:#fff;border-radius:24px;padding:30px 34px;font-family:"Do Hyeon";font-size:40px;line-height:1.3;margin-bottom:22px}
+.principle small{display:block;font-family:"Noto Sans KR";font-size:18px;color:var(--sun);font-weight:700;margin-bottom:8px}
+</style>
+<section class="slide" data-t="B 정리" data-g="b">
+<div class="kick tagB">활동 B · 정리 5분</div>
+<h2>윤리 키워드를 모아 공통 원칙 찾기</h2>
+<div class="kws"><span>책임성</span><span>확인할 책임</span><span>창작과 저작권</span><span>공정성</span><span>개인정보와 동의</span><span>창작자의 권리</span></div>
+<div class="principle"><small>기대하는 결론</small>"AI가 한 일이라도, 책임은 그 AI를 만들고 쓰는 사람과 회사에 있다."</div>
+<div class="qs"><div>도입 때 붙인 포스트잇을 다시 보며, 생각이 바뀐 점은?</div><div>같은 사건인데 친구와 판결이 달랐던 이유는?</div></div>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notes div{background:var(--soft);border-radius:18px;padding:18px 22px}
+.notes b{display:block;font-size:22px;color:var(--teal);margin-bottom:6px}
+.notes span{font-size:18px;line-height:1.5}
+</style>
+<section class="slide" data-t="유의점">
+<div class="kick">운영 유의점</div>
+<h2>수업 전에 확인할 것</h2>
+<div class="notes">
+<div><b>맞히기 게임이 아닙니다</b><span>실제 판결과 같은지가 아니라 이유의 타당성을 칭찬합니다. 다르게 판단한 학생에게 "법원은 무엇을 더 중요하게 봤을까?"를 묻습니다.</span></div>
+<div><b>판결 시점</b><span>5번 이루다 사건은 2025년 6월 1심이라 이후 재판에서 달라질 수 있습니다. 4번은 판결이 아닌 합의로 끝난 사건입니다.</span></div>
+<div><b>개인정보 안내는 말로</b><span>포토냥 AI 화면에는 안내 문구가 없습니다. 도입 때 "별명만 쓰기"를 말로 안내하세요. 입력 내용은 태블릿 밖으로 나가지 않습니다.</span></div>
+<div><b>기록과 초기화</b><span>학생 기록은 각 태블릿 브라우저에만 남아 교사가 모아 볼 수 없습니다. 학급 집계는 손들기로 하고, 다음 반 전에는 '처음부터 다시'로 초기화합니다.</span></div>
+</div>
+</section>
+
+<style>
+.src{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.src li{display:grid;grid-template-columns:90px 1fr;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:18px}
+.src li b{color:var(--teal);font-size:17px}
+.src a{color:inherit}
+</style>
+<section class="slide" data-t="출처">
+<div class="kick">사례 출처</div>
+<h2>판결 게임 사건 자료</h2>
+<ul class="src">
+<li><b>사건 1</b><span>Moffatt v. Air Canada, 2024 BCCRT 149 — <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" target="_blank" rel="noopener">ABA Business Law Today</a></span></li>
+<li><b>사건 2</b><span>Mata v. Avianca, 678 F.Supp.3d 443 (S.D.N.Y. 2023) — <a href="https://www.americanbar.org/content/aba-cms-dotorg/en/groups/litigation/resources/litigation-news/2023/use-chatgpt-research-bogus-cases-sanctions" target="_blank" rel="noopener">ABA Litigation News</a></span></li>
+<li><b>사건 3</b><span>Thaler v. Perlmutter, No. 23-5233 (D.C. Cir. 2025) — <a href="https://www.goodwinlaw.com/en/insights/publications/2025/03/alerts-technology-dc-circuit-holds-that-ai-cannot-be-an-author" target="_blank" rel="noopener">Goodwin</a></span></li>
+<li><b>사건 4</b><span>EEOC v. iTutorGroup (E.D.N.Y. 2023) — <a href="https://eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit" target="_blank" rel="noopener">EEOC 보도자료</a></span></li>
+<li><b>사건 5</b><span>이루다 손해배상 소송 1심(서울동부지법, 2025) — <a href="https://www.news1.kr/society/court-prosecution/5847214" target="_blank" rel="noopener">뉴스1</a> · 개인정보위 처분(2021) — <a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156449232" target="_blank" rel="noopener">정책브리핑</a></span></li>
+<li><b>사건 6</b><span>Getty Images v Stability AI [2025] EWHC 2863 (Ch) — <a href="https://www.judiciary.uk/judgments/getty-images-v-stability-ai/" target="_blank" rel="noopener">영국 사법부</a></span></li>
+</ul>
+</section>
+
+<nav class="nav" aria-label="슬라이드 이동">
+<button id="prev" aria-label="이전 슬라이드">←</button>
+<div class="dots" id="dots"></div>
+<span class="count" id="count"></span>
+<button id="next" aria-label="다음 슬라이드">→</button>
+</nav>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FA=[
+['도입',5,['활동 목적은 밝히지 않고 "친구가 추천해 준 새 앱을 써 보자"로 시작','앱에는 별명만 쓰도록 말로 짧게 안내(화면에는 안내 문구 없음)'],'앱 가입할 때 약관을 끝까지 읽어 본 적 있나요?'],
+['전개①',8,['학생용 「포토냥 AI」에서 \'시작하기\' → 평소처럼 가입','교사는 돌아다니며 관찰만 하고 개입하지 않음','가입을 마친 학생은 \'결과 보기\' 전에 기다리게 해 함께 엶'],'(관찰) 누가 "모두 동의"를 눌렀고, 누가 약관을 열어 봤나요?'],
+['전개②',5,['\'결과 보기\' → 가짜 알림 6개와 개인 기록 확인','기록: 동의 화면에 머문 시간, 약관 열람 시간, 끝까지 읽었는지, 선택 항목을 풀려고 했는지','손들기로 학급 집계'],'몇 초 만에 무엇에 동의했나요?'],
+['전개③',12,['약관 탐정: 14개 조항에서 독소조항 9개 찾기','개별 표시 → 짝과 비교 → \'결과 확인\'','문장틀 "이 조항은 ___ 때문에 위험하다. 바르게 고치면 ___."'],'가장 위험하다고 생각한 조항과 그 이유는?'],
+['전개④',5,['결과 화면의 \'동의 화면 함정 5가지\'를 함께 읽기','각자 화면에 표시된 "내가 걸린 함정" 확인'],'선택이라고 적혀 있는데 왜 풀리지 않았을까요?'],
+['정리',5,['결과 화면 맨 아래 체크리스트에서 나에게 가장 중요한 것 고르기','출구 카드 작성'],'다음에 가입할 때 꼭 확인할 것 한 가지는?']
+];
+const FB=[
+['도입',5,['원고·피고·판사 역할 소개','첫 생각을 포스트잇에 적어 칠판에 붙임'],'AI가 잘못하면 누구 책임일까?'],
+['전개①',18,['각자 「오늘의 법정」에서 \'시작하기\' → 무작위 사건 3건 판결(1건에 약 6분)','원고·피고 입장을 모두 확인한 뒤 판결하도록 안내','3건을 마친 학생은 \'실제 판결 보기\'를 누르지 않고 기다림','6번(영국) 사건을 받은 학생은 순회하며 도움'],'양쪽 입장을 모두 확인했나요?'],
+['전개②',7,['사건 제목이 같은 친구끼리 모여 판결과 이유 비교','사건 번호는 학생마다 다르므로 제목으로 찾음'],'같은 사건인데 왜 판결이 달라졌을까?'],
+['전개③',5,['다 같이 \'실제 판결 보기\'','실제와 달랐던 사건 하나를 골라 법원이 중요하게 본 점 말하기'],'법원은 무엇을 더 중요하게 봤을까?'],
+['정리',5,['윤리 키워드를 모아 공통 원칙 찾기','도입 포스트잇을 다시 보며 생각이 바뀐 점 말하기'],'AI가 실수했을 때 책임은 누구에게 있을까?']
+];
+const TOX=[
+['제2조 · 권리','사진·캐릭터를 회사가 무기한 무료로 사용·판매','서비스 제공에 필요한 범위에서만 사용'],
+['제3조 · 정보','얼굴·대화를 안내 없이 AI 학습, 다른 회사에 제공','AI 학습 여부를 따로 묻고 거절 가능하게'],
+['제5조 · 정보','연락처 전체 수집, 친구들에게 초대 메시지','회원이 고른 친구에게, 보내기를 누를 때만'],
+['제6조 · 정보','앱을 안 쓸 때도 위치 수집','꼭 필요한 정보만 필요한 때에(최소 수집)'],
+['제8조 · 돈','무료 체험 후 안내 없이 월 9,900원 자동 결제','결제 전에 알리고 다시 동의받기'],
+['제9조 · 책임','알리지 않고 약관을 마음대로 변경','미리 알리고, 원하지 않으면 손해 없이 탈퇴'],
+['제11조 · 정보','탈퇴 후에도 사진·정보를 계속 보관·이용','탈퇴하면 법정 보관 정보 외 바로 삭제'],
+['제12조 · 책임','AI 결과물로 생긴 문제에 회사는 무책임','회사 잘못으로 생긴 피해는 회사가 책임'],
+['제13조 · 정보','만 14세 미만도 보호자 동의 없이 가입','보호자(법정대리인) 동의 확인 — 개인정보 보호법 제22조의2']
+];
+const CASES=[
+['챗봇이 알려 준 할인, 지켜야 할까?','캐나다','승객 승 · 캐나다 BC주 민사분쟁심판소, 2024.2','항공사는 챗봇이 스스로 행동하는 별개의 존재라고 주장했지만, 심판소는 챗봇도 회사 누리집의 일부이며 회사가 정확성을 관리할 책임이 있다고 봄. 항공사는 812.02캐나다달러를 지급.','책임성'],
+['AI가 지어낸 판례를 법원에 낸 변호사','미국','변호사 책임 인정, 벌금 5,000달러 · 뉴욕 남부 연방지방법원, 2023.6','AI 사용 자체보다 확인 없이 제출하고 의심받은 뒤에도 가짜 판례를 감싼 행동을 문제 삼음. 이름이 잘못 쓰인 실제 판사들에게 결정문을 보내도록 함.','확인할 책임'],
+['AI가 혼자 그린 그림, 작가는 누구?','미국','저작권청 승 · 연방항소법원(D.C.), 2025.3','저작권법은 사람인 작가를 전제로 하므로 AI는 작가가 될 수 없다고 판사 3명 모두 판단. 사람이 AI를 도구로 쓴 작품의 보호 범위는 열린 문제로 남음.','창작과 저작권'],
+['나이가 많으면 자동 탈락? 채용 프로그램의 차별','미국','판결 없이 합의 · 뉴욕 동부 연방지방법원, 2023','55세 이상 여성·60세 이상 남성을 자동 탈락시킨 회사가, 잘못은 인정하지 않은 채 36만 5천 달러 지급과 재발 방지(정책·교육·보고)에 합의.','공정성'],
+['내 카톡 대화가 AI 챗봇의 말이 되었다','대한민국','이용자 일부 승 · 서울동부지법 1심, 2025.6','대화를 AI 개발에 쓴다고 분명히 알리지 않았고 실질적 동의가 없었다고 판단. 264명 중 93명에게 10만~40만 원 배상. 2021년 개인정보위 과징금·과태료 1억 330만 원.','개인정보와 동의'],
+['사진 회사 vs 그림 그리는 AI','영국','대부분 AI 회사 승, 상표 침해 일부 인정 · 영국 고등법원, 2025.11','AI 모델은 사진을 그대로 저장하지 않아 불법 복제물이 아니라고 봄. 워터마크가 들어간 일부 그림만 상표 침해 인정. 학습 자체의 위법성은 결론 나지 않음.','창작자의 권리']
+];
+let tA=0,tB=0,cs=0,tox=new Set();
+function flow(id,did,F,cur,set){
+$(id).innerHTML=F.map((f,j)=>`<button data-i="${j}" aria-pressed="${j===cur}" style="flex:${f[1]}">${f[0]}<small>${f[1]}분</small></button>`).join('');
+const f=F[cur];$(did).innerHTML=`<div><div class="big">${f[1]}<span style="font-size:28px">분</span></div><div class="lbl">${esc(f[0])}</div></div><div><ul>${f[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ask">발문 · ${esc(f[3])}</div></div>`;
+$(id).onclick=e=>{const b=e.target.closest('button');if(b){set(+b.dataset.i)}};
+}
+const drawA=()=>flow('tlA','detA',FA,tA,i=>{tA=i;drawA()});
+const drawB=()=>flow('tlB','detB',FB,tB,i=>{tB=i;drawB()});
+function drawTox(){$('tox').innerHTML=TOX.map((t,j)=>`<button data-i="${j}" aria-pressed="${tox.has(j)}"><b>${esc(t[0])}</b><span>${esc(tox.has(j)?'바르게 고친다면':t[1])}</span>${tox.has(j)?`<em>${esc(t[2])}</em>`:''}</button>`).join('')}
+$('tox').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;tox.has(i)?tox.delete(i):tox.add(i);drawTox()};
+function drawCases(){
+$('clist').innerHTML=CASES.map((c,j)=>`<button data-i="${j}" aria-pressed="${j===cs}"><small>사건 ${j+1} · ${esc(c[1])}</small>${esc(c[0])}</button>`).join('');
+const c=CASES[cs];$('cdet').innerHTML=`<span class="kw">${esc(c[4])}</span><h3 style="margin-top:10px">${esc(c[0])}</h3><div class="res">${esc(c[2])}</div><p>${esc(c[3])}</p>`;
+}
+$('clist').onclick=e=>{const b=e.target.closest('button');if(b){cs=+b.dataset.i;drawCases()}};
+drawA();drawB();drawTox();drawCases();
+
+const S=[...document.querySelectorAll('.slide')];let cur=0;
+$('dots').innerHTML=S.map((s,j)=>`<button data-i="${j}" class="${s.dataset.g||''}" aria-label="${j+1}. ${esc(s.dataset.t)}" title="${esc(s.dataset.t)}"></button>`).join('');
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===cur));
+document.querySelectorAll('#dots button').forEach((b,j)=>b.setAttribute('aria-current',j===cur));
+$('count').textContent=`${cur+1} / ${S.length}`;$('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+let sx=null;$('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));sx=null});
+const fit=()=>{const k=Math.min(innerWidth/1280,innerHeight/720);$('stage').style.transform=`scale(${k})`};
+addEventListener('resize',fit);fit();
+const m=/^#s(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
+}
+</script>
+</body>
+</html>

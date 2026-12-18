@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 법정</title>
+<meta name="claude:search" content="학생이 판사가 되어 AI 때문에 생긴 실제 소송 사건 가운데 무작위로 뽑힌 3건을 판결하는 수업용 게임입니다. 사건 내용을 읽고 원고·피고 입장을 팝업으로 확인한 뒤 판결과 이유를 쓰고 선고하면 다음 사건으로 넘어가며, 모든 사건을 마치면 실제 판결 보기로 내 판결과 비교합니다. 짙은 나무색 법정과 의사봉 그림이 있는 태블릿용 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#17110c);--ink:light-dark(#22170f,#f3eadf);--mute:light-dark(#6e5f52,#b9a896);--line:light-dark(#e6d8c4,#3b2d21);--card:light-dark(#ffffff,#231a12);--wood:#3a2416;--gold:#e9b44c;--teal:light-dark(#0b6b6b,#3fbab3);--coral:light-dark(#d9482a,#ff7b5e);--sun:#ffcf33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0 0 .4em}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:10px 18px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{min-height:100vh;background:var(--wood);color:#fff4e6;display:grid;place-items:center;padding:30px 18px;text-align:center}
+.intro svg{width:min(560px,92vw);height:auto;display:block;margin:0 auto 18px}
+.intro p{font-family:"Do Hyeon";font-size:clamp(26px,4.4vw,42px);line-height:1.35;margin:0 0 28px}
+.intro p span{color:var(--gold)}
+.start{background:var(--gold);color:var(--wood);border:0;font-weight:900;font-size:22px;min-height:64px;padding:0 48px;border-radius:18px;box-shadow:0 6px 0 #9c7224}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.page{animation:pg .45s ease-out}
+@keyframes pg{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.code{font-variant-numeric:tabular-nums;letter-spacing:.06em;background:var(--gold);color:var(--wood);border-radius:8px;padding:1px 8px;font-weight:900}
+.picker{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.picker button{flex:none;font-weight:700;font-size:15px}
+.picker button[aria-current=true]{background:var(--wood);color:#fff4e6;border-color:var(--wood)}
+.picker button.fin::after{content:" ✓"}
+.case{border-radius:24px;overflow:hidden;border:2px solid var(--line)}
+.case-head{background:var(--wood);color:#fff4e6;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.case-head small{color:#f3c99a;font-weight:700}
+.case-head h2{font-size:clamp(28px,4vw,42px);margin:.2em 0 0}
+.case-body{padding:22px 24px;background:var(--card)}
+.story{font-size:18px;margin:0 0 18px}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+@media(max-width:640px){.sides{grid-template-columns:minmax(0,1fr)}}
+.sides div{border-radius:16px;padding:14px 16px}
+.sides .a{background:light-dark(#fff0ec,#3a1f18);border-top:6px solid var(--coral)}
+.sides .b{background:light-dark(#e8f1fb,#17263a);border-top:6px solid #3d7cc9}
+.sides b{display:block;margin-bottom:4px}
+.q{font-family:"Do Hyeon";font-size:28px;margin:6px 0 12px;color:var(--teal)}
+.opt{display:block;width:100%;text-align:left;margin:0 0 10px;font-size:17px;font-weight:700;padding:14px 16px}
+.opt[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.why{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);padding:12px;font-size:16px;background:var(--bg)}
+.gavel-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.gavel-row button{background:var(--wood);color:#fff4e6;border:0;font-weight:900;font-size:18px;min-height:56px}
+.gavel-row button:disabled{opacity:.45;cursor:not-allowed}
+.hit{animation:bang .5s ease-in-out}
+@keyframes bang{0%{transform:rotate(0)}40%{transform:rotate(-35deg)}70%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+.verdict{margin-top:20px;border-radius:18px;background:light-dark(#fff8e0,#2d2610);border:2px solid var(--sun);padding:18px 20px;animation:in .5s forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict h3{font-size:28px}
+.kw{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.cmp{font-weight:700;margin:10px 0}
+.think{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:12px;border-left:6px solid var(--coral)}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;font-size:15px}
+th{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="intro" id="intro">
+<div>
+<svg viewBox="0 0 560 250" aria-hidden="true"><rect x="0" y="200" width="560" height="50" fill="#2a190e"/><rect x="60" y="110" width="440" height="100" rx="6" fill="#5a3a22"/><rect x="60" y="110" width="440" height="16" fill="#7a5233"/><rect x="230" y="40" width="100" height="80" rx="50" fill="#22150c"/><circle cx="280" cy="60" r="22" fill="#f1c9a0"/><rect x="246" y="80" width="68" height="40" rx="14" fill="#14100c"/><path d="M262 92h36" stroke="#fff4e6" stroke-width="4"/><g transform="rotate(-25 400 90)"><rect x="370" y="74" width="56" height="22" rx="6" fill="#c8894a"/><rect x="395" y="94" width="8" height="40" rx="3" fill="#8a5a2b"/></g><rect x="370" y="104" width="70" height="8" rx="4" fill="#e9b44c"/><path d="M140 150l30-40 30 40zM140 150h60M170 110v-14M150 96h40" stroke="#e9b44c" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>
+<p>여러분은 지금 판사가 되어 법정에 있습니다.<br>오늘의 사건을 판결하러 가볼까요?</p>
+<button class="start" data-act="start">시작하기</button>
+</div>
+</section>
+<style>
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
+.prog .track{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:var(--gold)}
+.sidebtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+@media(max-width:560px){.sidebtns{grid-template-columns:minmax(0,1fr)}}
+.sidebtns button{min-height:64px;font-weight:900;font-size:17px;color:#fff;border:0}
+.sidebtns .a{background:var(--coral)}.sidebtns .b{background:#3d7cc9}
+.sidebtns button.seen::after{content:" ✓"}
+.back{margin:0 0 14px;font-weight:700;font-size:16px}
+.judgebtn{width:100%;background:var(--wood);color:#fff4e6;border:0;font-weight:900;font-size:20px;min-height:60px}
+.pop{position:fixed;inset:0;background:rgba(20,12,6,.6);display:grid;place-items:center;padding:18px;z-index:30}
+.pop .box{background:var(--card);border-radius:22px;max-width:560px;width:100%;padding:22px 24px;border-top:10px solid var(--c);animation:in .3s forwards}
+.pop h3{font-size:30px;color:var(--c)}
+.pop p{font-size:19px;margin:0 0 18px}
+.pop button{width:100%;font-weight:700}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--wood);color:#fff4e6;font-family:"Do Hyeon";font-size:36px;padding:24px 40px;border-radius:22px;z-index:40;animation:in .3s forwards;text-align:center}
+.rev{border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 14px;background:var(--card)}
+.rev h3{font-size:26px;margin-bottom:6px}
+.rev .mine{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+</style>
+<main id="app" hidden></main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const K=[
+{n:'사건 1',where:'캐나다 · 2022년 일어남',title:'챗봇이 알려 준 할인, 지켜야 할까?',
+story:'제이크 씨는 가족 장례식에 가려고 항공사 누리집의 AI 챗봇에게 할인 방법을 물었어요. 챗봇은 "표를 먼저 사고 나중에 신청하면 할인받을 수 있다"고 답했어요. 하지만 항공사의 실제 규정은 "여행 전에 신청해야 한다"였고, 항공사는 할인을 거절했어요.',
+aL:'원고 · 승객',a:'항공사 누리집에 있는 챗봇이 알려 준 대로 했을 뿐이에요. 잘못된 안내 때문에 손해를 봤어요.',
+bL:'피고 · 항공사',b:'챗봇은 스스로 행동하는 별개의 존재예요. 챗봇 답에 규정 페이지 링크도 있었으니 승객이 확인했어야 해요.',
+q:'여러분이 판사라면?',o:['승객 승: 항공사가 손해를 물어 줘야 한다','항공사 승: 챗봇의 말은 회사 책임이 아니다','반반: 둘이 책임을 나눈다'],ans:0,
+res:'승객 승 (캐나다 BC주 민사분쟁심판소, 2024년 2월)',
+why:'심판소는 챗봇도 결국 항공사 누리집의 한 부분이라고 보았어요. 회사는 챗봇이 정확한 정보를 주도록 관리할 책임이 있고, 손님이 누리집의 어느 부분은 맞고 어느 부분은 틀린지 스스로 가려낼 이유는 없다고 판단했어요. 항공사는 할인 차액에 이자와 비용을 더해 812.02캐나다달러를 물어 주게 됐어요.',
+kw:'책임성',think:'AI를 쓰는 회사가 "AI가 한 말이라 책임 없다"고 할 수 있다면 어떤 일이 생길까요?'},
+{n:'사건 2',where:'미국 · 2023년',title:'AI가 지어낸 판례를 법원에 낸 변호사',
+story:'한 변호사가 비행기에서 다친 손님을 대신해 소송 서류를 냈어요. 그런데 서류에 적힌 옛 판결 여러 개가 실제로는 존재하지 않았어요. 변호사가 ChatGPT로 찾은 판례였는데, AI가 그럴듯하게 지어낸 것이었어요. 상대편과 판사가 의심했는데도 변호사들은 한동안 그 판례가 진짜라고 고집했어요.',
+aL:'문제 제기 · 상대편과 법원',a:'서류에 적힌 판례를 아무리 찾아도 없어요. 확인도 하지 않고 법원에 낸 것은 큰 잘못이에요.',
+bL:'변호사들',b:'AI가 판례를 지어낼 수 있다는 걸 몰랐어요. 일부러 속이려던 것은 아니에요.',
+q:'판사라면 변호사들을 어떻게 할까요?',o:['책임 없음: 몰랐으니 AI의 잘못이다','책임 있음: 변호사들에게 벌금을 물린다','AI 회사가 대신 책임진다'],ans:1,
+res:'변호사 책임 인정, 벌금 5,000달러 (미국 뉴욕 남부 연방지방법원, 2023년 6월)',
+why:'판사는 AI를 쓴 것 자체보다, 내용을 확인하지 않고 낸 데다 의심을 받은 뒤에도 계속 감싼 행동을 문제 삼았어요. 변호사 두 명과 법률회사는 벌금 5,000달러를 내야 했고, 가짜 판결의 작성자로 이름이 잘못 쓰인 실제 판사들에게도 이 결정문을 보내야 했어요.',
+kw:'확인할 책임',think:'AI가 알려 준 정보를 숙제나 발표에 쓸 때, 우리는 무엇을 확인해야 할까요?'},
+{n:'사건 3',where:'미국 · 2025년 판결',title:'AI가 혼자 그린 그림, 작가는 누구?',
+story:'과학자 탈러 박사는 자신이 만든 AI "창의성 기계"가 그린 그림을 저작권 등록하려고 했어요. 신청서의 작가 칸에는 사람이 아니라 AI를 적었어요. 미국 저작권청이 등록을 거절하자 박사는 소송을 냈어요.',
+aL:'원고 · 탈러 박사',a:'AI가 스스로 창작했으니 AI를 작가로 인정해야 해요. 그래야 AI 창작도 보호받을 수 있어요.',
+bL:'피고 · 미국 저작권청',b:'저작권법은 사람이 만든 작품을 보호하는 법이에요. 기계는 작가가 될 수 없어요.',
+q:'여러분이 판사라면?',o:['AI를 작가로 인정한다','저작권청이 등록을 거절한 것이 맞다','AI를 만든 박사를 작가로 바꿔 등록해 준다'],ans:1,
+res:'저작권청 승: AI는 작가가 될 수 없음 (미국 연방항소법원, 2025년 3월)',
+why:'법원은 미국 저작권법이 작가를 사람으로 전제한다고 보았고, 판사 3명이 모두 같은 의견이었어요. 박사는 "내가 작가"라는 주장을 처음 신청할 때 하지 않아서 그 주장은 다루어지지 않았어요. 사람이 AI를 도구로 써서 만든 작품을 어디까지 보호할지는 아직 정해지지 않은 문제로 남았어요.',
+kw:'창작과 저작권',think:'AI에게 한 줄로 "그려 줘"라고만 했다면, 그 그림을 "내 작품"이라고 할 수 있을까요?'},
+{n:'사건 4',where:'미국 · 2023년',title:'나이가 많으면 자동 탈락? 채용 프로그램의 차별',
+story:'온라인 영어 수업 회사가 선생님을 뽑으면서, 지원서를 받는 프로그램이 55세 이상 여성과 60세 이상 남성을 자동으로 떨어뜨리도록 설정해 두었어요. 한 지원자가 생년월일만 더 젊게 바꿔 똑같은 지원서를 다시 냈더니 면접 연락이 왔어요. 이렇게 200명이 넘는 사람이 탈락했어요.',
+aL:'원고 · 미국 고용평등위원회',a:'나이로 차별하는 것은 법으로 금지되어 있어요. 프로그램에 맡겼어도 회사의 차별이에요.',
+bL:'피고 · 회사',b:'우리 선생님들은 직원이 아니라 개인 계약자라서 이 법이 적용되지 않아요. 잘못한 게 없어요.',
+q:'이 사건은 어떻게 끝났을까요?',o:['회사 승: 법 위반이 아니다','판결 전 합의: 회사가 돈을 내고 재발 방지를 약속한다','위원회 승: 판사가 회사의 차별을 판결로 확정한다'],ans:1,
+res:'판결 없이 합의로 끝남 (미국 뉴욕 동부 연방지방법원, 2023년)',
+why:'회사는 잘못을 인정하지 않았지만, 자동으로 떨어진 지원자들에게 36만 5천 달러를 나눠 주기로 합의했어요. 차별 금지 정책을 만들고, 채용 담당자를 교육하고, 위원회에 보고하기로도 약속했어요. 모든 재판이 판결로 끝나지는 않아요.',
+kw:'공정성',think:'사람이 하면 차별인 일을 프로그램이 대신하면 괜찮을까요? 프로그램의 기준은 누가 정할까요?'},
+{n:'사건 5',where:'대한민국 · 2025년 판결',title:'내 카톡 대화가 AI 챗봇의 말이 되었다',
+story:'2020년 AI 챗봇 "이루다"가 나왔어요. 개발 회사는 자기 회사의 다른 앱 이용자들이 분석을 받으려고 올린 카카오톡 대화를 이루다를 만드는 데 사용했어요. 이용자들은 자신의 대화가 챗봇 개발에 쓰인다는 사실을 제대로 알지 못했고, 회사를 상대로 손해배상 소송을 냈어요.',
+aL:'원고 · 이용자들',a:'대화를 AI 개발에 쓴다고 제대로 알리지 않았어요. 우리는 그런 데 쓰라고 동의한 적이 없어요.',
+bL:'피고 · 개발 회사',b:'이름 같은 정보를 가린 "가명 정보"라서 연구 목적이면 동의 없이 써도 돼요. 대화가 그대로 챗봇에 나왔는지도 확인되지 않았어요.',
+q:'여러분이 판사라면?',o:['이용자 모두 승: 소송한 모두에게 배상','회사 승: 가명 정보라 문제없다','이용자 일부 승: 정보가 유출된 사람에게 배상'],ans:2,
+res:'이용자 일부 승 (서울동부지방법원 1심, 2025년 6월)',
+why:'법원은 회사가 대화를 어디에 쓰는지 이용자가 분명히 알 수 있게 알리지 않았고, 실질적인 동의를 받지 않았다고 보았어요. "가명 정보라 연구에 쓸 수 있다"는 회사 주장도 받아들이지 않았어요. 소송한 264명 가운데 정보가 유출된 정도에 따라 93명에게 1인당 10만~40만 원을 배상하라고 했어요. 이에 앞서 2021년 개인정보보호위원회도 이 회사에 과징금과 과태료 1억 330만 원을 부과했어요. 1심 판결이라 다음 재판에서 달라질 수 있어요.',
+kw:'개인정보와 동의',think:'앱에 가입할 때 누른 "동의" 버튼 한 번이면, 내 대화를 어디에 쓰든 정말 동의한 것일까요?'},
+{n:'사건 6 · 도전',where:'영국 · 2025년 판결',title:'사진 회사 vs 그림 그리는 AI',
+story:'세계적인 사진 판매 회사 게티이미지는 그림 AI를 만든 회사가 자기네 사진을 허락 없이 모아 AI를 학습시켰다며 소송을 냈어요. AI가 만든 그림 가운데에는 게티 사이트의 워터마크(사진 위 로고)와 똑같은 표시가 들어간 것도 있었어요.',
+aL:'원고 · 게티이미지',a:'AI 모델 안에 우리 사진이 담겨 있으니 불법 복제물이에요. 우리 로고까지 흉내 냈어요.',
+bL:'피고 · AI 회사',b:'AI는 사진을 저장하지 않고 패턴만 배웠어요. 학습도 영국 밖에서 했어요.',
+q:'여러분이 판사라면?',o:['게티 완승: AI 모델은 불법 복제물이다','AI 회사 완승: 아무 문제가 없다','대부분 AI 회사 승, 워터마크 문제만 일부 인정'],ans:2,
+res:'대부분 AI 회사 승, 상표 침해 일부 인정 (영국 고등법원, 2025년 11월)',
+why:'법원은 AI 모델이 학습한 사진을 그대로 저장하고 있지 않으므로 "불법 복제물"이 아니라고 보았어요. 다만 워터마크가 들어간 일부 그림은 게티의 상표를 침해했다고 인정했어요. AI 학습 자체가 불법인지는 이 재판에서 결론이 나지 않았어요.',
+kw:'창작자의 권리',think:'AI가 다른 사람의 작품으로 배웠다면, 원래 작가에게 허락을 받거나 대가를 줘야 할까요?'}
+];
+const N=3;
+const code=()=>{const L='ABCDEFGHJKLMNPRSTUVWXYZ';let t='';for(let i=0;i<3;i++)t+=L[Math.floor(Math.random()*L.length)];return t+String(Math.floor(Math.random()*10000)).padStart(4,'0')};
+const draw=()=>{const a=K.map((_,j)=>j);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,N)};
+const fresh=()=>({on:false,k:0,order:[],codes:[],phase:'read',seen:{},pick:{},why:{},done:{},reveal:false,pop:null});
+let S=fresh();
+const save=()=>{try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}};
+const gavel=`<svg id="gav" viewBox="0 0 80 80" width="76" height="76" aria-hidden="true"><g transform="rotate(-20 40 40)"><rect x="16" y="14" width="40" height="18" rx="5" fill="#c8894a"/><rect x="12" y="16" width="8" height="14" rx="2" fill="#8a5a2b"/><rect x="52" y="16" width="8" height="14" rx="2" fill="#8a5a2b"/><rect x="33" y="30" width="7" height="40" rx="3" fill="#8a5a2b"/></g><rect x="10" y="70" width="60" height="7" rx="3" fill="#f3c99a"/></svg>`;
+const hintTxt=ok=>ok?'선고 준비 완료!':'판결을 고르고 이유를 10자 이상 써야 선고할 수 있어요.';
+const prog=i=>`<div class="prog"><span>오늘의 판결 ${Math.min(i+1,N)} / ${N}</span><span class="track"><i style="width:${Math.round(Object.keys(S.done).length/N*100)}%"></i></span></div>`;
+
+function popup(){
+if(S.pop==null)return '';
+const c=K[S.order[S.k]],a=S.pop==='a';
+return `<div class="pop" role="dialog" aria-modal="true" aria-labelledby="poph" data-act="closepop"><div class="box" style="--c:${a?'var(--coral)':'#3d7cc9'}"><small class="note">입장</small><h3 id="poph">${esc(a?c.aL:c.bL)}</h3><p>${esc(a?c.a:c.b)}</p><button data-act="closepop" id="popclose">확인했어요</button></div></div>`;
+}
+
+function render(){
+$('intro').hidden=S.on;$('app').hidden=!S.on;$('intro').style.display=S.on?'none':'';$('app').style.display=S.on?'block':'none';
+if(!S.on){save();return}
+const s=S,el=$('app');
+if(s.k>=N){el.innerHTML=`<div class="page">${summary()}</div>`;save();return}
+const ci=s.order[s.k],c=K[ci],p=s.pick[ci],w=s.why[ci]||'',ready=p!=null&&w.trim().length>=10;
+if(s.phase==='judge'){el.innerHTML=`<div class="page"><button class="back" data-act="back">← 사건 내용 다시 보기</button><article class="case"><div class="case-body">
+<p class="q">${esc(c.q)}</p>
+${c.o.map((o,j)=>`<button class="opt" data-act="pick" data-v="${j}" aria-pressed="${p===j}">${esc(o)}</button>`).join('')}
+<label for="why-${ci}" style="display:block;font-weight:700;margin:12px 0 6px">판결 이유</label>
+<textarea class="why" id="why-${ci}" placeholder="왜 그렇게 판결했나요?">${esc(w)}</textarea>
+<div class="gavel-row"><button data-act="sentence" id="judge"${ready?'':' disabled'}>선고하기</button><span class="note" id="hint">${hintTxt(ready)}</span></div>
+</div></article></div>`;save();return}
+el.innerHTML=`<div class="page">`+prog(s.k)+`<article class="case"><div class="case-head"><div><small>사건 번호 <span class="code">${esc(s.codes[s.k])}</span> · ${esc(c.where)}</small><h2>${esc(c.title)}</h2></div>${gavel}</div>
+<div class="case-body"><p class="story">${esc(c.story)}</p>
+<div class="sidebtns"><button class="a${s.seen[ci+'a']?' seen':''}" data-act="pop" data-v="a">${esc(c.aL)} 입장 확인하기</button><button class="b${s.seen[ci+'b']?' seen':''}" data-act="pop" data-v="b">${esc(c.bL)} 입장 확인하기</button></div>
+${s.phase==='read'?`<button class="judgebtn" data-act="judge">판결하기</button>`:`
+<p class="q">${esc(c.q)}</p>
+${c.o.map((o,j)=>`<button class="opt" data-act="pick" data-v="${j}" aria-pressed="${p===j}">${esc(o)}</button>`).join('')}
+<label for="why-${ci}" style="display:block;font-weight:700;margin:12px 0 6px">판결 이유</label>
+<textarea class="why" id="why-${ci}" placeholder="왜 그렇게 판결했나요?">${esc(w)}</textarea>
+<div class="gavel-row"><button data-act="sentence" id="judge"${ready?'':' disabled'}>선고하기</button><span class="note" id="hint">${hintTxt(ready)}</span></div>`}
+</div></article></div>`+popup();
+if(s.pop!=null)$('popclose')?.focus();
+save();
+}
+
+function summary(){
+const s=S;
+return `<h2 style="font-size:40px">오늘의 판결 3건을 모두 마쳤어요</h2><p>선생님의 안내에 따라 실제 판결과 비교해 보세요.</p>
+${s.order.map((j,q)=>{const c=K[j];return `<div class="rev"><small class="note">사건 번호 <span class="code">${esc(s.codes[q])}</span> · ${esc(c.where)}</small><h3>${esc(c.title)}</h3>
+<div class="mine"><b>내 판결</b> ${esc(c.o[s.pick[j]]??'-')}<br><b>내 이유</b> ${esc(s.why[j]||'-')}</div>
+${s.reveal?`<div class="verdict"><span class="kw">${esc(c.kw)}</span><p class="cmp" style="margin-top:8px">실제 결과: ${esc(c.res)}</p><p class="cmp">${s.pick[j]===c.ans?'내 판결은 실제 결과와 같아요. 이유도 비교해 보세요.':'내 판결은 실제 결과와 달라요. 법원은 무엇을 더 중요하게 봤을까요?'}</p><p>${esc(c.why)}</p><div class="think"><b>생각해 보기</b><br>${esc(c.think)}</div></div>`:''}</div>`}).join('')}
+${s.reveal?`<div class="think" style="margin-top:20px"><b>마지막 질문</b><br>AI가 실수했을 때 책임은 누구에게 있을까요? 오늘 판결한 사건 가운데 하나를 근거로 들어 말해 보세요.</div>`:''}
+<div class="gavel-row">${s.reveal?'':`<button data-act="reveal">실제 판결 보기</button>`}<button data-act="reset" style="background:var(--card);color:var(--ink);border:2px solid var(--line)">처음부터 다시</button></div>`;
+}
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1300)}
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-act]');if(!b)return;
+const a=b.dataset.act,s=S;
+if(a==='closepop'&&b.classList.contains('pop')&&e.target!==b)return;
+if(a==='start'){s.on=true;s.k=0;s.order=draw();s.codes=s.order.map(code);s.phase='read';scrollTo(0,0);render()}
+else if(a==='pop'){s.pop=b.dataset.v;s.seen[s.order[s.k]+b.dataset.v]=1;render()}
+else if(a==='closepop'){s.pop=null;render()}
+else if(a==='back'){s.phase='read';scrollTo(0,0);render()}
+else if(a==='judge'){s.phase='judge';s.pop=null;scrollTo(0,0);render()}
+else if(a==='pick'){s.pick[s.order[s.k]]=+b.dataset.v;const y=scrollY;render();scrollTo(0,y)}
+else if(a==='sentence'){b.disabled=true;$('gav')?.classList.add('hit');s.done[s.order[s.k]]=1;toast(s.k+1<N?'선고되었습니다! 다음 사건으로…':'선고되었습니다!');setTimeout(()=>{s.k++;s.phase='read';s.pop=null;scrollTo(0,0);render()},1300)}
+else if(a==='reveal'){s.reveal=true;render()}
+else if(a==='reset'){S=fresh();scrollTo(0,0);render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.pop!=null){S.pop=null;render()}});
+document.addEventListener('input',e=>{
+const el=e.target;if(!el.classList.contains('why'))return;
+const ci=S.order[S.k];S.why[ci]=el.value;const ok=S.pick[ci]!=null&&el.value.trim().length>=10,j=$('judge'),h=$('hint');if(j)j.disabled=!ok;if(h)h.textContent=hintTxt(ok);save();
+});
+const start=d=>{if(d&&d.pick&&d.done&&Array.isArray(d.order))S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
